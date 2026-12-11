@@ -27,7 +27,6 @@ SHA-256 checksum before using it.
    space on your drive. Then it downloads the app, creates a localhost certificate, trusts
    it for the current user, registers the add-in with Word and installs every component:
 
-   - `autostart`: Word startup template (`AcademicWriting.dotm` in `%APPDATA%\Microsoft\Word\STARTUP`) that starts Academic Writing automatically when Word opens
    - `lt`: LanguageTool local grammar server (Java is downloaded for you, about 300 MB)
    - `mt`: local translation engine for English and Vietnamese (about 1 GB)
    - `quality`: Hy-MT2 quality translation engine with llama.cpp (about 1.2 GB)
@@ -36,20 +35,17 @@ SHA-256 checksum before using it.
    Parts that are already installed are skipped, so you can run the installer again
    after a failed or interrupted download. If one part fails, the others still install
    and a summary at the end shows what needs attention.
-3. Open Microsoft Word. Academic Writing starts automatically in a minimized window (if it
-   is already running, opening Word leaves the existing window untouched).
+3. Academic Writing starts only when you open it from the Start menu or the Desktop.
+   Then open Microsoft Word.
    Find the **Academic Writing** tab on the Word ribbon and click **Open Assistant**.
    Close the Academic Writing window when you finish to stop the backend and every local
    service (closing Word does not stop Academic Writing automatically).
 
-   If your machine blocks Word macros, open **Academic Writing** from the Start Menu or
-   the Desktop before opening Word as before, or install with `--skip autostart`.
 4. For custom installs in PowerShell, use `--skip` (comma separated) to leave parts out. For
-   example, on a laptop with a small disk or if you do not want Word auto-start:
+   example, on a laptop with a small disk:
 
    ```powershell
    .\awctl.exe install --skip coedit
-   .\awctl.exe install --skip autostart
    ```
 
    To install only some parts, use `--with lt,mt` instead.
@@ -70,7 +66,7 @@ To add your own dictionary, put its folder next to `example` and list it in `dic
 .\awctl.exe doctor
 ```
 
-`doctor` reports the backend, the certificate, the Word registration, Word auto-start and
+`doctor` reports the backend, the certificate, the Word registration, any old startup template and
 each component. The status page is at https://localhost:3100 while the Academic Writing
 window is open.
 
@@ -79,6 +75,8 @@ window is open.
 Download the new `awctl.exe` and run `.\awctl.exe install` again (or double-click `awctl.exe`
 on a machine where Academic Writing is not installed yet). Your settings, personal dictionary
 and downloaded models are kept.
+
+Close Word and run the installer again to remove the old Word startup template.
 
 If your machine already had an earlier version installed, close Word and delete the
 contents of `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef` (the Word add-in cache) once so
@@ -90,7 +88,7 @@ Word loads the new **Academic Writing** ribbon tab.
 .\awctl.exe uninstall --purge
 ```
 
-This removes the Word registration, the Word auto-start template, the Start Menu and
+This removes the Word registration, any old Word startup template, the Start Menu and
 Desktop shortcuts, the install folder and the localhost certificate for the current user.
 
 ## SmartScreen note
